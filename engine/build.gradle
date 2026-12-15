@@ -1,0 +1,23 @@
+plugins {
+    id 'java-library'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+def engineTest = tasks.register('engineTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the engine regression suite with assertions enabled.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'app.n6charge.monitor.Test'
+    enableAssertions = true
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+
+// The regression suite uses a main method, not JUnit test discovery.
+test {
+    dependsOn engineTest
+    exclude 'app/n6charge/monitor/Test.class', 'app/n6charge/monitor/Test$*.class'
+}

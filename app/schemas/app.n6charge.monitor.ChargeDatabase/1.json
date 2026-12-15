@@ -1,0 +1,327 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "9e7371a5dd93dcd734620224ac8be283",
+    "entities": [
+      {
+        "tableName": "Recording",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `started` INTEGER NOT NULL, `ended` INTEGER, `status` TEXT NOT NULL, `active` INTEGER, `summary` TEXT NOT NULL, `algorithm` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "started",
+            "columnName": "started",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ended",
+            "columnName": "ended",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "active",
+            "columnName": "active",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "summary",
+            "columnName": "summary",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "algorithm",
+            "columnName": "algorithm",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_Recording_active",
+            "unique": true,
+            "columnNames": [
+              "active"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_Recording_active` ON `${TABLE_NAME}` (`active`)"
+          }
+        ]
+      },
+      {
+        "tableName": "Sample",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recordingId` INTEGER NOT NULL, `sequence` INTEGER NOT NULL, `elapsed` INTEGER NOT NULL, `level` INTEGER, `plug` INTEGER NOT NULL, `status` INTEGER NOT NULL, `interactive` INTEGER NOT NULL, `temperatureTenths` INTEGER, `voltageMv` INTEGER, `currentRaw` INTEGER, `chargeUah` INTEGER, `limitUv` INTEGER, `limitUa` INTEGER, `broadcastAge` INTEGER NOT NULL, `multiplier` REAL NOT NULL, `displayW` REAL, `sensorW` REAL, `etaMinutes` INTEGER, `deltaUah` INTEGER, `intervalMs` INTEGER, `counterW` REAL, `matchedW` REAL, `mixedScreen` INTEGER, `activeMs` INTEGER NOT NULL, `pausedMs` INTEGER NOT NULL, `gapMs` INTEGER NOT NULL, PRIMARY KEY(`recordingId`, `sequence`), FOREIGN KEY(`recordingId`) REFERENCES `Recording`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "recordingId",
+            "columnName": "recordingId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sequence",
+            "columnName": "sequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "elapsed",
+            "columnName": "elapsed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "level",
+            "columnName": "level",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "plug",
+            "columnName": "plug",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "interactive",
+            "columnName": "interactive",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "temperatureTenths",
+            "columnName": "temperatureTenths",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "voltageMv",
+            "columnName": "voltageMv",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "currentRaw",
+            "columnName": "currentRaw",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "chargeUah",
+            "columnName": "chargeUah",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "limitUv",
+            "columnName": "limitUv",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "limitUa",
+            "columnName": "limitUa",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "broadcastAge",
+            "columnName": "broadcastAge",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "multiplier",
+            "columnName": "multiplier",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayW",
+            "columnName": "displayW",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "sensorW",
+            "columnName": "sensorW",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "etaMinutes",
+            "columnName": "etaMinutes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "deltaUah",
+            "columnName": "deltaUah",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "intervalMs",
+            "columnName": "intervalMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "counterW",
+            "columnName": "counterW",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "matchedW",
+            "columnName": "matchedW",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "mixedScreen",
+            "columnName": "mixedScreen",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "activeMs",
+            "columnName": "activeMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pausedMs",
+            "columnName": "pausedMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gapMs",
+            "columnName": "gapMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recordingId",
+            "sequence"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "table": "Recording",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "recordingId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "Band",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`band` INTEGER NOT NULL, `sensor` REAL NOT NULL, `counter` REAL NOT NULL, `mean` REAL NOT NULL, `m2` REAL NOT NULL, `duration` INTEGER NOT NULL, `blocks` INTEGER NOT NULL, PRIMARY KEY(`band`))",
+        "fields": [
+          {
+            "fieldPath": "band",
+            "columnName": "band",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensor",
+            "columnName": "sensor",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "counter",
+            "columnName": "counter",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mean",
+            "columnName": "mean",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "m2",
+            "columnName": "m2",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "duration",
+            "columnName": "duration",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "blocks",
+            "columnName": "blocks",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "band"
+          ]
+        }
+      },
+      {
+        "tableName": "Taper",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lower` INTEGER NOT NULL, `speed` REAL NOT NULL, `seen` INTEGER NOT NULL, PRIMARY KEY(`lower`))",
+        "fields": [
+          {
+            "fieldPath": "lower",
+            "columnName": "lower",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "speed",
+            "columnName": "speed",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seen",
+            "columnName": "seen",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "lower"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9e7371a5dd93dcd734620224ac8be283')"
+    ]
+  }
+}
